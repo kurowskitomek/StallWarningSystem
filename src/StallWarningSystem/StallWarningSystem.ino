@@ -60,7 +60,7 @@ void loop()
     if (aoaSensor.measureAoA(aoaMeasurement) != 0)
         return;
 
-    kf::DataPoint dataPoint = kf::kalmanRun(kalmanFilter, aoaMeasurement);
+    kf::DataPoint dataPoint = kalmanRun(kalmanFilter, aoaMeasurement);
 
     speaker.playAlarm(currentDataPoint.a_disp, AOA_WARN);
     eventMarker.checkEvent(currentDataPoint);

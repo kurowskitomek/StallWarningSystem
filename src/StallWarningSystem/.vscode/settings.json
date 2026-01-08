@@ -54,5 +54,14 @@
         "cinttypes": "cpp",
         "typeinfo": "cpp",
         "bak": "cpp"
+    },
+    "cmake.generator": "Visual Studio 17 2022",
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "cmake.configureOnOpen": true,
+    "cmake.ctest.enable": true,
+    "cmake.ctest.parallelJobs": 4,
+    "cmake.debugConfig": {
+        "type": "cppvsdbg",
+        "stopAtEntry": false
     }
 }

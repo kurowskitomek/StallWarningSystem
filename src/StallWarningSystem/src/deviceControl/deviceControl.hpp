@@ -6,6 +6,12 @@
 #include "../display/display.hpp"
 #include "../kalmanFilter/KalmanFilter.hpp"
 
+void kalmanSetup(kf::KalmanData &data);
+
+kf::DataPoint kalmanRun(
+    kf::KalmanFilter &filter,
+    kf::Measurement &measurement);
+
 class DeviceControl
 {
 private:

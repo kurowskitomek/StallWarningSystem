@@ -40,8 +40,6 @@ namespace kf
         Vector z;
     };
 
-    void kalmanSetup(KalmanData &data);
-
     class KalmanFilter
     {
     private:
@@ -61,10 +59,6 @@ namespace kf
 
         KalmanData &getData();
     };
-
-    DataPoint kalmanRun(
-        KalmanFilter &filter,
-        Measurement &measurement);
 }
 
 #endif // __KF__
