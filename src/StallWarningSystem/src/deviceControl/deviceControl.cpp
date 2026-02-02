@@ -12,6 +12,11 @@ float roundAngle(float angle)
     return std::roundf(angle * 10.0) / 10.0;
 }
 
+double radtoDeg(double rad)
+{
+    return rad * 180.0 / M_PI;
+}
+
 kf::DataPoint kalmanRun(
     kf::KalmanFilter &filter,
     kf::Measurement &measurement)
@@ -24,11 +29,11 @@ kf::DataPoint kalmanRun(
 
     kf::DataPoint dataPoint = {
         measurement.millis,
-        measurement.a * 180.0 / M_PI,
-        roundAngle(data.x_hat(2) * 180.0 / M_PI),
-        data.x_hat(2) * 180.0 / M_PI,
-        data.x_hat(1) * 180.0 / M_PI,
-        data.x_hat(0) * 180.0 / M_PI};
+        radtoDeg(measurement.a),
+        roundAngle(radtoDeg(data.x_hat(2))),
+        radtoDeg(data.x_hat(2)),
+        radtoDeg(data.x_hat(1)),
+        radtoDeg(data.x_hat(0))};
 
     return dataPoint;
 }
@@ -43,7 +48,7 @@ void kalmanSetup(kf::KalmanData &data)
     const float f_c = 2.0;
     const float tau_LPF = 1.0 / (2.0 * M_PI * f_c);
     const float sigma_xm = 5.63168e-4;
-    const float sigma_omega = 1.9016536e-2;
+    const float sigma_omega = 2.01497e-5;
 
     const kf::Matrix A = {{0, 1.0, 0.0},
                           {-k_drag, -k_damp, 0},

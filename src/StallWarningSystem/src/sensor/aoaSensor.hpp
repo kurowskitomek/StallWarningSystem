@@ -7,12 +7,13 @@
 
 #define ENCODER_CS 10
 #define SPI_CLOCK_FREQ 3000000
-#define AOA_CRIT 22.0f
-#define AOA_WARN (0.85f * AOA_CRIT)
 #define AOA_CORR_DEFAULT -158.0f * PI / 180.0
-#define SENSOR_POS_CORR 2.0f * PI / 180.0
 #define AOA_TOLERANCE 0.1f
 #define AOA_INTERVAL 20
+
+#define AOA_CRIT 25.18f
+#define SENSOR_POS_CORR 2.05f * PI / 180.0
+#define AOA_WARN (0.75f * AOA_CRIT)
 
 class AoASensor
 {
